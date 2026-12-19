@@ -143,7 +143,8 @@ GitHub 已不接受帳號密碼。到 Settings → Developer settings 建立 Per
 確認 `<meta name="viewport">` 還在 `index.html` 的 `<head>`。若自行修改過，請還原。
 
 **Q10　中文檔名或內容出現亂碼。**
-存檔時## 6. 資料來源與使用說明
+存檔時編碼選 **UTF-8**，且 `<meta charset="utf-8">` 必須保留。
+## 6. 資料來源與使用說明
 
 網頁內數據的出處列於頁面最下方「數據參考來源導航」：
 
@@ -163,4 +164,4 @@ GitHub 已不接受帳號密碼。到 Settings → Developer settings 建立 Per
 
 ## 8. 作者
 
-吳芯沫　514170363編碼選 **UTF-8**，且 `<meta charset="utf-8">` 必須保留。
+吳芯沫　514170363
