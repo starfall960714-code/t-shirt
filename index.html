@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="跟著一件白衫走完生命週期，認識快時尚的水資源與碳足跡，試算衣櫥足跡並簽署減碳連署。">
+<title>那年那件白衫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Chiron+GoRound+TC:wght@600;700;900&display=swap">
+<style>
+/* Layout: 滿版編輯式不對稱網格，左側窄標籤欄、右側寬內容欄；故事區為左側黏性視覺 + 右側步驟 */
+:root{
+  --bg:#f4efe4; --bg-2:#dfeaf0; --ink:#1d2a33; --ink-2:#44525c; --ink-3:#56626b;
+  --line:#cdc6b6; --sage:#3f6b55; --sage-2:#2c5642; --warn:#8f5217;
+  --serif:"Chiron GoRound TC","Huninn","PingFang TC","Microsoft JhengHei",sans-serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance;font-weight:900;line-height:1.2}
+p{margin:0 0 1em}
+.wrap{padding-inline:var(--gutter-l) var(--gutter-r);max-width:1440px;margin-inline:auto}
+.label{font:500 12px/1 var(--sans);letter-spacing:.22em;color:var(--sage);text-transform:uppercase}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.brand{font:900 17px var(--serif);white-space:nowrap;text-decoration:none}
+.nav nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{font-size:13px;color:var(--ink-2);text-decoration:none;padding:8px 12px;white-space:nowrap;border-bottom:1px solid transparent;transition:color .2s,border-color .2s,transform .2s}
+.nav nav a:hover{color:var(--sage-2);border-color:var(--sage);transform:translateY(-1px)}
+.nav nav a.on{color:var(--sage-2);border-color:var(--sage)}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--sage-2);outline-offset:3px}
+
+/* hero */
+.hero{padding-block:clamp(56px,10vw,128px) clamp(48px,8vw,96px);border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:end}
+.hero h1{font-size:clamp(3.2rem,11vw,9.5rem);letter-spacing:.01em;line-height:1.12}
+.hero h1 .c{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .35s ease}
+.hero h1 .c:hover{transform:translateY(0) rotate(0deg)}
+.hero h1 em{font-style:normal;color:var(--sage);padding-bottom:.1em;background:repeating-linear-gradient(90deg,var(--sage) 0 12px,transparent 12px 20px) 0 100%/100% 4px no-repeat}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--ink-2);max-width:34em}
+.hero .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.hero .meta b{display:block;font:700 clamp(1.6rem,3vw,2.4rem) var(--serif);color:var(--ink);line-height:1.1}
+.pile{width:100%;height:auto;display:block}
+.scrollhint{display:inline-flex;gap:10px;align-items:center;margin-top:28px;color:var(--sage);font-size:13px;text-decoration:none;letter-spacing:.1em}
+.scrollhint:hover{color:var(--sage-2)}
+
+/* section frame */
+section.block{padding-block:clamp(56px,9vw,120px);border-bottom:1px solid var(--line)}
+.frame{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,64px)}
+.frame>.side{position:sticky;top:calc(72px + env(safe-area-inset-top,0px));align-self:start}
+.side .no{font:500 13px var(--sans);color:var(--ink-3);display:block;margin-bottom:12px;letter-spacing:.15em}
+.side h2{font-size:clamp(1.6rem,3vw,2.5rem)}
+.side h2::after{content:"";display:block;width:56px;height:3px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--sage) 0 8px,transparent 8px 14px)}
+.body-col{max-width:44em;min-width:0}
+.body-col p{color:var(--ink-2)}
+.big{font:700 clamp(1.5rem,3.2vw,2.5rem)/1.35 var(--serif);color:var(--ink);max-width:22em;margin-bottom:.8em}
+.pull{border-left:1px solid var(--sage);padding-left:20px;color:var(--ink);font-family:var(--serif);font-size:1.15rem;margin:2em 0}
+
+/* wardrobe */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.stat{padding:24px 20px 24px 0;border-bottom:1px solid var(--line)}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat b{display:block;font:900 clamp(2rem,4.5vw,3.4rem)/1 var(--serif);color:var(--sage-2);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;font-size:13px;color:var(--ink-3);line-height:1.6}
+
+/* scrollytelling */
+.story{padding-block:0;border-bottom:1px solid var(--line)}
+.story-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,5vw,80px)}
+.stage-visual{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));height:calc(100vh - 56px - env(safe-area-inset-top,0px));min-height:420px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.shirt-box{position:relative;width:100%;max-width:440px;margin-inline:auto;aspect-ratio:1/1;max-height:52vh}
+.shirt-box svg{width:100%;height:100%;display:block}
+.shirt-body{transition:fill 1s ease,stroke 1s ease}
+.crease,.stain,.ash{transition:opacity .9s ease}
+.readout{max-width:440px;margin-inline:auto;width:100%;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-end}
+.readout .n{font:900 clamp(2rem,5vw,3.4rem)/1 var(--serif);color:var(--sage-2);font-variant-numeric:tabular-nums}
+.readout .u{font-size:13px;color:var(--ink-3);text-align:right;max-width:14em;line-height:1.5}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots i{width:22px;height:2px;background:var(--line);transition:background .4s}
+.dots i.on{background:var(--sage)}
+.steps{padding-block:12vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
+.step.on{opacity:1}
+.step .label{margin-bottom:14px}
+.step h3{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:.6em}
+.step p{color:var(--ink-2);max-width:30em}
+.step .src{font-size:12px;color:var(--ink-3);margin-top:8px}
+
+/* footprint two-col */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.col{padding:24px 24px 24px 0}
+.col+.col{padding-left:24px;border-left:1px solid var(--line)}
+.col h3{font-size:1.25rem;margin-bottom:.5em}
+.bar{height:6px;background:var(--line);margin:14px 0 6px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sage);width:var(--w,0%);transition:width .9s ease}
+.bar.hi i{background:var(--warn)}
+.barnote{font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px}
+
+/* solutions */
+.sol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.sol div{padding:24px 18px 24px 0}
+.sol div+div{padding-left:18px;border-left:1px solid var(--line)}
+.sol .k{font:700 12px var(--sans);letter-spacing:.2em;color:var(--sage)}
+.sol h3{font-size:1.2rem;margin:10px 0 8px}
+.sol p{font-size:14px;margin:0}
+
+/* tool */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:12px}
+.field{margin-bottom:28px}
+.field label,.field legend{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-2);margin-bottom:10px;padding:0}
+.field output{font:700 15px var(--serif);color:var(--sage-2);font-variant-numeric:tabular-nums}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=range]{width:100%;accent-color:var(--sage);height:28px;margin:0;background:transparent}
+.result{border:1px solid var(--line);padding:clamp(20px,3vw,32px);background:var(--bg-2);align-self:start}
+.result .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.result .row:last-of-type{border-bottom:0}
+.result .row b{font:900 1.5rem var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.result .row b small{font:400 12px var(--sans);color:var(--ink-3);margin-left:4px}
+.result .hint{font-size:13px;color:var(--ink-3);margin:14px 0 0;line-height:1.7}
+.eq{color:var(--sage-2);font-family:var(--serif);font-size:1.1rem;margin-top:16px;line-height:1.6}
+
+/* pledge */
+.pledge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.check{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink-2);font-size:15px;transition:color .2s}
+.check:hover{color:var(--ink)}
+.check input{appearance:none;flex:none;width:20px;height:20px;border:1px solid var(--ink-3);margin:4px 0 0;background:transparent;display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.check input:hover{border-color:var(--sage)}
+.check input:checked{background:var(--sage);border-color:var(--sage)}
+.check input:checked::after{content:"";width:9px;height:5px;border:2px solid var(--bg);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.check small{display:block;color:var(--ink-3);font-size:13px}
+.txt{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink-3);color:var(--ink);font:400 16px var(--sans);padding:10px 0;border-radius:0;transition:border-color .2s}
+.txt:hover{border-color:var(--sage)}
+.txt:focus{outline:none;border-color:var(--sage-2);box-shadow:0 1px 0 var(--sage-2)}
+.txt:focus-visible{outline:2px solid var(--sage-2);outline-offset:4px}
+.err{color:var(--warn);font-size:13px;min-height:1.4em;margin:6px 0 0}
+.btn{appearance:none;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:14px 28px;font:500 15px var(--sans);letter-spacing:.12em;cursor:pointer;border-radius:0;transition:color .2s,border-color .2s,transform .12s,background .2s}
+.btn:hover{color:var(--sage-2);border-color:var(--sage);transform:translateX(3px)}
+.btn:active{transform:scale(.95)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;color:var(--ink-3);border-color:var(--line)}
+.btn.ghost{border-color:var(--line);color:var(--ink-3);padding:10px 18px;font-size:13px}
+.card{border:1px solid var(--sage);padding:clamp(20px,3vw,32px);background:var(--bg-2)}
+.card h3{font-size:1.5rem;margin-bottom:.4em}
+.card .tag{font:500 12px var(--sans);letter-spacing:.2em;color:var(--sage)}
+.card ul{margin:12px 0 0;padding-left:1.2em;color:var(--ink-2);font-size:14px}
+.card .save{margin-top:16px;font:900 clamp(1.8rem,4vw,2.6rem) var(--serif);color:var(--sage-2);font-variant-numeric:tabular-nums}
+
+/* sources */
+.srcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.srcitem{padding:20px 24px 20px 0;border-bottom:1px solid var(--line)}
+.srcitem:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.srcitem h3{font:700 1rem var(--sans);margin-bottom:6px}
+.srcitem p{font-size:13.5px;color:var(--ink-3);margin:0 0 8px;line-height:1.7}
+.srcitem a{font-size:13px;color:var(--sage);text-decoration:none;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
+.srcitem a:hover{color:var(--sage-2);border-color:var(--sage)}
+footer{padding-block:48px 80px;color:var(--ink-3);font-size:13px}
+
+[data-reveal]{transition:opacity .7s ease,transform .7s ease}
+.js [data-reveal]:not(.in){opacity:.001;transform:translateY(14px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js [data-reveal]:not(.in){opacity:1;transform:none}}
+
+@media (max-width:860px){
+  .hero .grid,.frame,.tool,.pledge{grid-template-columns:minmax(0,1fr)}
+  .frame>.side{position:static}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat+.stat{padding-left:0;border-left:0}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .col+.col{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .sol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sol div:nth-child(odd){padding-left:0;border-left:0}
+  .sol div:nth-child(n+3){border-top:1px solid var(--line)}
+  .srcgrid{grid-template-columns:minmax(0,1fr)}
+  .srcitem:nth-child(even){padding-left:0;border-left:0}
+  .brand{font-size:15px}
+  /* story: visual becomes a compact sticky strip */
+  .story-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .stage-visual{height:auto;min-height:0;top:calc(56px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding-block:10px;gap:8px;border-bottom:1px solid var(--line);flex-direction:row;align-items:center}
+  .shirt-box{max-width:120px;max-height:none;flex:none;margin:0}
+  .readout{border-top:0;padding-top:0;flex-direction:column;align-items:flex-start;max-width:none;margin:0}
+  .readout .u{text-align:left}
+  .steps{padding-block:24px 120px}
+  .step{min-height:340px;padding-block:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">那年那件白衫</a>
+    <nav aria-label="主要導覽">
+      <a href="#crisis">白衫記憶與衣櫥危機</a>
+      <a href="#footprint">水資源與碳足跡拆解</a>
+      <a href="#solutions">永續穿搭解方</a>
+      <a href="#pledge">線上減碳連署</a>
+      <a href="#sources">數據來源</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="label">Scrollytelling · 社會議題倡議</p>
+      <h1 aria-label="那年那件白衫"><span class="c" style="--r:-4deg;--y:.03em" aria-hidden="true">那</span><span class="c" style="--r:3deg;--y:-.02em" aria-hidden="true">年</span><br><span class="c" style="--r:-2deg;--y:.02em" aria-hidden="true">那</span><span class="c" style="--r:4deg;--y:-.03em" aria-hidden="true">件</span><em aria-hidden="true"><span class="c" style="--r:-3deg;--y:.02em">白</span><span class="c" style="--r:2deg;--y:-.02em">衫</span></em></h1>
+    </div>
+    <div>
+      <p class="lede">還記得第一次穿上它的那天嗎？一件平價的白衫，從棉花田或石油開始，經過染整廠、倉庫、貨架與衣櫥，最後可能變成掩埋場裡的一團灰。往下捲動，跟著這件衣服走完它的一生。</p>
+      <div class="meta">
+        <div><b>5 段</b>生命週期</div>
+        <div><b>1 件</b>白衫的足跡</div>
+        <div><b>1 次</b>簽下你的承諾</div>
+      </div>
+      <a class="scrollhint" href="#crisis">向下開始 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(32px,6vw,72px)">
+    <svg class="pile" viewBox="0 0 1200 150" role="img" aria-label="一件白衫被疊在許多深色衣物之上的示意圖" preserveAspectRatio="xMidYMax meet">
+      <g fill="none" stroke="#b9c9d2" stroke-width="1.5">
+        <path d="M0 148h1200"/>
+        <path d="M60 148c0-40 60-60 120-60s100 20 140 60"/>
+        <path d="M240 148c10-50 70-78 130-78s110 30 120 78"/>
+        <path d="M430 148c0-34 50-54 110-54s90 20 110 54"/>
+        <path d="M640 148c14-56 80-84 150-84s120 32 130 84"/>
+        <path d="M860 148c0-30 44-48 104-48s90 18 110 48"/>
+        <path d="M1020 148c10-40 54-60 100-60s60 24 80 60"/>
+      </g>
+      <g fill="#dfeaf0" stroke="#8fa8b6" stroke-width="1.5">
+        <path d="M70 148c0-38 56-56 110-56s96 18 130 56z"/>
+        <path d="M250 148c10-46 66-72 120-72s100 28 112 72z"/>
+        <path d="M650 148c14-52 76-78 140-78s112 30 124 78z"/>
+        <path d="M870 148c0-28 42-44 96-44s86 16 104 44z"/>
+      </g>
+      <g>
+        <path d="M498 148l-8-62-24-14 12-26 38-8c4 10 14 16 26 16s22-6 26-16l38 8 12 26-24 14-8 62z" fill="#fffdf8" stroke="#1d2a33" stroke-width="1.5" stroke-linejoin="round" transform="translate(-20 -6)"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="block" id="crisis">
+  <div class="wrap frame">
+    <div class="side"><span class="no">01</span><h2>白衫記憶與衣櫥危機</h2></div>
+    <div class="body-col" data-reveal>
+      <p class="big">我們買得比以前多，穿得比以前少。</p>
+      <p>網購與連鎖品牌讓一件白衫的價格低到不必猶豫。結帳只要幾秒，但這件衣服背後的原料、水、能源與運輸，並不會標在價格旁邊。</p>
+      <p>現在衣服大多以聚酯纖維製成，原料來自石化產業。染整需要大量用水，穿不到幾次的衣服最後多半被焚化或掩埋。這條鏈很長，我們看到的只有最後一段。</p>
+      <div class="stats">
+        <div class="stat"><b>2×</b><span>2000 至 2015 年間全球服飾產量翻倍</span></div>
+        <div class="stat"><b>−36%</b><span>同一時期服飾被穿著的平均次數下降</span></div>
+        <div class="stat"><b>1 車／秒</b><span>相當於每秒就有一卡車紡織品被掩埋或焚化</span></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:14px">以上為艾倫・麥克阿瑟基金會《A New Textiles Economy》報告的常見引用數字。完整出處見下方「數據來源」。</p>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-label="一件白衫的生命週期">
+  <div class="wrap story-grid">
+    <div class="stage-visual" aria-hidden="false">
+      <div class="shirt-box">
+        <svg viewBox="0 0 200 200" role="img" aria-label="隨故事階段改變顏色與狀態的白衫">
+          <path id="shirt" class="shirt-body" d="M70 24l-44 20 14 40 22-8v94h76V76l22 8 14-40-44-20c-4 12-16 20-30 20S74 36 70 24z" fill="#fffdf8" stroke="#1d2a33" stroke-width="1.5" stroke-linejoin="round"/>
+          <g class="crease" id="crease" opacity="0" fill="none" stroke="#141619" stroke-opacity=".35" stroke-width="1.2">
+            <path d="M62 90c14 6 30 4 44 12M70 126c18-4 36 2 56-6M64 150c14 4 30 2 42-4"/>
+            <path d="M120 70c4 12 2 26 8 38"/>
+          </g>
+          <g class="stain" id="stain" opacity="0" fill="#141619" fill-opacity=".28">
+            <circle cx="78" cy="112" r="10"/><circle cx="116" cy="140" r="14"/><circle cx="100" cy="92" r="6"/>
+          </g>
+          <path class="ash" id="neck" d="M70 24c4 12 16 20 30 20s26-8 30-20" fill="none" stroke="#141619" stroke-opacity=".35" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="readout">
+        <div>
+          <div class="n" id="rn">2,700</div>
+          <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="u" id="ru">公升水：一件棉質 T 恤從種植到成衣的常見估計</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="step on" data-i="0" data-n="2,700" data-u="公升水：一件棉質 T 恤從種植到成衣的常見估計" data-fill="#fffdf8">
+        <p class="label">階段一　棉花與石油</p>
+        <h3>它從田裡或油田開始</h3>
+        <p>如果是棉，要先在田裡長上一整季，灌溉用水不少。如果是聚酯，起點是石化原料，紡成絲再織成布。同一件白衫，起點可以差很遠。</p>
+        <p class="src">參考：WWF 常引用的一件棉質 T 恤約 2,700 公升用水</p>
+      </article>
+      <article class="step" data-i="1" data-n="逾 5 成" data-u="全球纖維產量中聚酯所占比例（近年約 54–57%）" data-fill="#9cc0d1">
+        <p class="label">階段二　染整</p>
+        <h3>白，需要被漂得很白</h3>
+        <p>布料要經過漂白、染色、定型，每一道都耗水耗能，廢水處理不當就流進河裡。你看到的乾淨白色，是漂過之後的結果。</p>
+        <p class="src">參考：Textile Exchange 纖維市場報告；UNEP 紡織與環境資料</p>
+      </article>
+      <article class="step" data-i="2" data-n="−36%" data-u="2000 至 2015 年服飾平均穿著次數的降幅" data-fill="#f3eddd">
+        <p class="label">階段三　穿上它</p>
+        <h3>穿過幾次，就被新的取代</h3>
+        <p>那年夏天你穿了它很多次，畢業、面試、第一次約會。但整體來看，衣服的壽命正在縮短，因為新的一直更便宜、更快。</p>
+        <p class="src">參考：Ellen MacArthur Foundation, A New Textiles Economy</p>
+      </article>
+      <article class="step" data-i="3" data-n="0 次" data-u="它在衣櫥深處的這一年，被穿的次數" data-fill="#cfc6ae">
+        <p class="label">階段四　衣櫥深處</p>
+        <h3>它沒壞，只是被忘了</h3>
+        <p>領口有點黃，折痕壓得很深，被擠到最裡面。多數過剩的衣服不是壞掉，是沒有被穿。它的碳早就排完了，現在只是占空間。</p>
+        <p class="src">這一格是情境示意，不是統計數字</p>
+      </article>
+      <article class="step" data-i="4" data-n="1 車／秒" data-u="全球紡織品被掩埋或焚化的速度，以垃圾車計" data-fill="#7a8087">
+        <p class="label">階段五　掩埋或焚化</p>
+        <h3>最後它變成一堆灰色</h3>
+        <p>聚酯幾乎不會自然分解，焚化則釋出二氧化碳。從白衫到廢棄物，不到幾年。真正能改變結局的，是中間每一次「要不要買」和「要不要再穿」。</p>
+        <p class="src">參考：Ellen MacArthur Foundation, A New Textiles Economy</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="footprint">
+  <div class="wrap frame">
+    <div class="side"><span class="no">02</span><h2>水資源與碳足跡拆解</h2></div>
+    <div class="body-col" data-reveal>
+      <p class="big">同樣是一件白衫，材質不同，代價也不同。</p>
+      <p>下面用常見的生命週期估算值，並排看兩種材質。這些是約略的量級，不同研究的假設與邊界會差很多，請當作比較用的參考。</p>
+      <div class="cols">
+        <div class="col">
+          <h3>棉質白衫</h3>
+          <p style="margin:0;font-size:14px">用水很高，碳排中等。</p>
+          <div class="bar hi" aria-hidden="true"><i data-w="100" style="--w:0%"></i></div>
+          <div class="barnote"><span>用水 約 2,700 L</span><span>相對 100%</span></div>
+          <div class="bar" aria-hidden="true"><i data-w="38" style="--w:0%"></i></div>
+          <div class="barnote"><span>碳排 約 2.1 kg CO₂e</span><span>相對 38%</span></div>
+        </div>
+        <div class="col">
+          <h3>聚酯白衫</h3>
+          <p style="margin:0;font-size:14px">纖維用水少，但碳排與微塑膠問題較重。</p>
+          <div class="bar" aria-hidden="true"><i data-w="20" style="--w:0%"></i></div>
+          <div class="barnote"><span>用水 遠低於棉（依製程而異）</span><span>示意 20%</span></div>
+          <div class="bar hi" aria-hidden="true"><i data-w="100" style="--w:0%"></i></div>
+          <div class="barnote"><span>碳排 約 5.5 kg CO₂e</span><span>相對 100%</span></div>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:14px">聚酯用水欄為示意比例，不是實測值。棉的 2,700 L 來自 WWF 常引用數字；碳排係數取自公開生命週期研究的常見量級，詳見「數據來源」。</p>
+      <p class="pull">真正省碳的方法不是挑一種完美的材質，是讓每一件衣服被穿更多次。</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="solutions">
+  <div class="wrap frame">
+    <div class="side"><span class="no">03</span><h2>永續穿搭解方</h2></div>
+    <div class="body-col" style="max-width:none" data-reveal>
+      <p class="big">從「買新的」，改成「讓舊的繼續」。</p>
+      <p style="max-width:44em">不需要一次改掉所有習慣。下面四件事，每一件都可以從你衣櫥裡的那件白衫開始。</p>
+      <div class="sol">
+        <div><span class="k">材質挑選</span><h3>看標籤再買</h3><p>優先選有機棉、回收纖維或單一材質的衣服，單一材質比混紡更容易回收。</p></div>
+        <div><span class="k">舊衣循環</span><h3>二手與交換</h3><p>二手店、線上平台與同學間的衣物交換，都能讓一件衣服多活一輪。</p></div>
+        <div><span class="k">延長壽命</span><h3>洗少一點、補一下</h3><p>低溫短洗、避免烘乾，領口與鈕扣壞了先修。每多穿一次，單次足跡就更低。</p></div>
+        <div><span class="k">買前三問</span><h3>會穿三十次嗎</h3><p>結帳前問自己：衣櫥裡有類似的嗎？能搭三套以上嗎？真的會穿超過三十次嗎？</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pledge">
+  <div class="wrap frame">
+    <div class="side"><span class="no">04</span><h2>線上減碳連署</h2></div>
+    <div class="body-col" style="max-width:none">
+      <div data-reveal>
+        <p class="big">先算算你的衣櫥，再寫下你的承諾。</p>
+        <p style="max-width:44em">拉動滑桿，估算你一年買衣服的足跡。接著勾選你願意做到的事，簽下名字，承諾會留在這個瀏覽器裡。</p>
+      </div>
+
+      <div class="tool" data-reveal>
+        <form id="calc" onsubmit="return false" aria-label="個人衣櫥碳足跡簡易試算">
+          <div class="field">
+            <label for="n"><span>一年買幾件新衣服</span><output id="nv" for="n">24</output></label>
+            <input type="range" id="n" min="0" max="120" step="1" value="24">
+          </div>
+          <div class="field">
+            <label for="p"><span>其中聚酯（化纖）占幾成</span><output id="pv" for="p">60%</output></label>
+            <input type="range" id="p" min="0" max="100" step="5" value="60">
+          </div>
+          <div class="field">
+            <label for="w"><span>每件平均穿幾次才淘汰</span><output id="wv" for="w">20</output></label>
+            <input type="range" id="w" min="1" max="100" step="1" value="20">
+          </div>
+        </form>
+        <div class="result" aria-live="polite">
+          <div class="row"><span>每年新衣碳排</span><b><span id="rc">0</span><small>kg CO₂e</small></b></div>
+          <div class="row"><span>其中棉的耗水</span><b><span id="rw">0</span><small>公升</small></b></div>
+          <div class="row"><span>每穿一次的碳排</span><b><span id="rp">0</span><small>kg CO₂e</small></b></div>
+          <div class="eq" id="eq"></div>
+          <p class="hint">估算方式：碳排＝件數 ×（聚酯比例 × 5.5 ＋ 棉比例 × 2.1）。耗水＝件數 ×（1 − 聚酯比例）× 2,700。這是教學用的簡化模型，不含運輸、洗滌與廢棄階段。</p>
+        </div>
+      </div>
+
+      <hr class="rule" style="margin:clamp(40px,6vw,72px) 0">
+
+      <div class="pledge" data-reveal>
+        <form id="pf" novalidate>
+          <fieldset>
+            <legend class="label" style="margin-bottom:8px;display:block">我願意</legend>
+            <label class="check"><input type="checkbox" name="pl" value="less"><span>每個月少買一件新衣服<small>一年少 12 件</small></span></label>
+            <label class="check"><input type="checkbox" name="pl" value="second"><span>剩下想買的，四分之一改買二手<small>這一部分不產生新衣足跡</small></span></label>
+            <label class="check"><input type="checkbox" name="pl" value="fiber"><span>買新衣時，盡量選天然或回收纖維<small>聚酯比例減半</small></span></label>
+            <label class="check"><input type="checkbox" name="pl" value="wear"><span>把衣服穿到至少 30 次再淘汰<small>降低每穿一次的碳排</small></span></label>
+          </fieldset>
+          <div class="field" style="margin:28px 0 0">
+            <label for="nm" style="display:block;margin-bottom:0">你的名字或暱稱</label>
+            <input class="txt" id="nm" name="nm" type="text" maxlength="20" autocomplete="nickname" aria-describedby="nmerr" placeholder="例如：小沫">
+            <p class="err" id="nmerr" role="alert"></p>
+          </div>
+          <button class="btn" id="sub" type="submit">簽下我的承諾 →</button>
+        </form>
+        <div id="out" aria-live="polite">
+          <div class="card" id="empty">
+            <span class="tag">尚未簽署</span>
+            <h3>勾選承諾後，這裡會顯示你的減碳成果</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-2)">數字會依照上方試算的設定即時變動。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources" style="border-bottom:0">
+  <div class="wrap frame">
+    <div class="side"><span class="no">05</span><h2>數據參考來源導航</h2></div>
+    <div class="body-col" style="max-width:none" data-reveal>
+      <p style="max-width:44em">頁面上每一個數字都可以回到原文查核。下列為各項數據的主要出處，請以原始報告為準，數值可能隨版本更新。</p>
+      <div class="srcgrid">
+        <div class="srcitem"><h3>服飾產量翻倍、穿著次數下降 36%、每秒一車</h3><p>Ellen MacArthur Foundation，《A New Textiles Economy: Redesigning Fashion's Future》（2017）。</p><a href="https://www.ellenmacarthurfoundation.org/a-new-textiles-economy" target="_blank" rel="noopener">前往原文</a></div>
+        <div class="srcitem"><h3>紡織與時尚產業的環境衝擊</h3><p>聯合國環境署 UNEP 的紡織、時尚與永續相關資料，整理產業的用水、排放與廢棄問題。</p><a href="https://www.unep.org/" target="_blank" rel="noopener">前往 UNEP</a></div>
+        <div class="srcitem"><h3>一件棉質 T 恤約 2,700 公升用水</h3><p>世界自然基金會 WWF 的棉花與水資源資料，是此數字的常見出處。實際值依產地與灌溉方式差異很大。</p><a href="https://www.worldwildlife.org/" target="_blank" rel="noopener">前往 WWF</a></div>
+        <div class="srcitem"><h3>聚酯占全球纖維產量逾五成</h3><p>Textile Exchange 每年發布的《Materials Market Report》，追蹤各類纖維的產量比例。</p><a href="https://textileexchange.org/" target="_blank" rel="noopener">前往 Textile Exchange</a></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-3);margin-top:20px;max-width:44em">試算工具中的碳排係數（棉 2.1、聚酯 5.5 kg CO₂e／件）是依公開生命週期研究所取的常見量級，供教學比較，並非特定品牌或單件衣物的實測值。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:24px">
+    多媒體網頁設計　期中作品　·　賽道 C：社會議題倡議　·　吳芯沫　514170363
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var fmt=function(n,d){return Number(n).toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})};
+
+  /* reveal on scroll (visible by default if observer unavailable) */
+  var reveals=$$('[data-reveal]');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.01});
+    reveals.forEach(function(el){ro.observe(el)});
+    setTimeout(function(){reveals.forEach(function(el){el.classList.add('in')})},2500);
+  } else reveals.forEach(function(el){el.classList.add('in')});
+
+  /* footprint bars */
+  var bars=$$('.bar i');
+  function fillBars(){bars.forEach(function(b){b.style.setProperty('--w',b.dataset.w+'%')})}
+  if('IntersectionObserver' in window){
+    var bo=new IntersectionObserver(function(es){if(es[0].isIntersecting){fillBars();bo.disconnect()}},{threshold:.2});
+    bo.observe($('#footprint .cols'));
+    setTimeout(fillBars,3000);
+  } else fillBars();
+
+  /* scrollytelling */
+  var steps=$$('.step'), shirt=$('#shirt'), neck=$('#neck'), crease=$('#crease'), stain=$('#stain'),
+      rn=$('#rn'), ru=$('#ru'), dots=$$('#dots i');
+  function setStage(i){
+    var s=steps[i]; if(!s) return;
+    steps.forEach(function(x,k){x.classList.toggle('on',k===i)});
+    dots.forEach(function(d,k){d.classList.toggle('on',k<=i)});
+    var f=s.dataset.fill; shirt.setAttribute('fill',f);
+    crease.setAttribute('opacity',i>=3?1:(i===2?.25:0));
+    stain.setAttribute('opacity',i>=3?1:0);
+    rn.textContent=s.dataset.n; ru.textContent=s.dataset.u;
+  }
+  /* 以黏性視覺區的實際位置為基準，判斷目前讀到哪一段（不依賴視窗高度） */
+  var vis=$('.stage-visual'), curStage=-1, queued=false;
+  var mq=window.matchMedia('(max-width:860px)');
+  function pick(){
+    queued=false;
+    var r=vis.getBoundingClientRect();
+    var ref=mq.matches ? r.bottom+160 : r.top+r.height/2;
+    var idx=0;
+    steps.forEach(function(s,k){
+      var h=s.querySelector('h3').getBoundingClientRect().top;
+      if(h<=ref) idx=k;
+    });
+    if(idx!==curStage){curStage=idx;setStage(idx)}
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(pick)}}
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  setStage(0); pick();
+
+  /* nav highlight */
+  var links=$$('.nav nav a'), secs=links.map(function(a){return $(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){
+    var no=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){var id='#'+(e.target.id==='story'?'crisis':e.target.id);links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===id)})}
+    })},{rootMargin:'-40% 0px -50% 0px'});
+    secs.concat([$('#story')]).forEach(function(s){if(s)no.observe(s)});
+  }
+
+  /* calculator */
+  var C_POLY=5.5, C_COT=2.1, W_COT=2700;
+  var n=$('#n'), p=$('#p'), w=$('#w');
+  function model(items,poly,wears){
+    var carbon=items*(poly*C_POLY+(1-poly)*C_COT);
+    return {carbon:carbon,water:items*(1-poly)*W_COT,per:items?carbon/(items*Math.max(wears,1)):0,items:items};
+  }
+  function cur(){return {items:+n.value,poly:+p.value/100,wears:+w.value}}
+  function calc(){
+    var c=cur(), m=model(c.items,c.poly,c.wears);
+    $('#nv').textContent=c.items; $('#pv').textContent=p.value+'%'; $('#wv').textContent=c.wears;
+    $('#rc').textContent=fmt(m.carbon,0); $('#rw').textContent=fmt(m.water,0); $('#rp').textContent=fmt(m.per,2);
+    var km=m.carbon/0.17; /* 約 0.17 kg CO2e／公里（一般汽油小客車的常見量級） */
+    $('#eq').textContent=m.carbon>0?('約等於開一般小客車 '+fmt(km,0)+' 公里。'):'今年沒有買新衣，足跡是零。';
+    renderPledge();
+  }
+  [n,p,w].forEach(function(el){el.addEventListener('input',calc)});
+
+  /* pledge */
+  var KEY='whiteshirt.pledge.v1';
+  var pf=$('#pf'), nm=$('#nm'), err=$('#nmerr'), sub=$('#sub'), out=$('#out');
+  var LABEL={less:'每個月少買一件新衣服',second:'想買的四分之一改買二手',fiber:'選天然或回收纖維',wear:'衣服至少穿 30 次再淘汰'};
+  function picked(){return $$('input[name=pl]:checked',pf).map(function(i){return i.value})}
+  function after(list){
+    var c=cur(), items=c.items, poly=c.poly, wears=c.wears;
+    if(list.indexOf('less')>-1) items=Math.max(0,items-12);
+    if(list.indexOf('second')>-1) items=items*0.75;
+    if(list.indexOf('fiber')>-1) poly=poly/2;
+    if(list.indexOf('wear')>-1) wears=Math.max(wears,30);
+    return model(items,poly,wears);
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+  function save(v){try{if(v)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY);return true}catch(e){return false}}
+  var signed=load();
+  function renderPledge(){
+    var list=signed?signed.list:picked();
+    if(!list.length){
+      if(!signed) out.innerHTML='<div class="card" id="empty"><span class="tag">尚未簽署</span><h3>勾選承諾後，這裡會顯示你的減碳成果</h3><p style="margin:0;font-size:14px;color:var(--ink-2)">數字會依照上方試算的設定即時變動。</p></div>';
+      return;
+    }
+    var c=cur(), before=model(c.items,c.poly,c.wears), a=after(list), saved=Math.max(0,before.carbon-a.carbon);
+    var head=signed?('<span class="tag">已簽署 · '+esc(signed.name)+'</span><h3>謝謝你，'+esc(signed.name)+'。</h3>'):'<span class="tag">預覽</span><h3>如果你這樣做</h3>';
+    var lis=list.map(function(k){return '<li>'+LABEL[k]+'</li>'}).join('');
+    var foot=signed?'<p style="margin:16px 0 0;font-size:12.5px;color:var(--ink-3)">簽署於 '+esc(signed.date)+'，只存在這個瀏覽器，不會上傳。</p><p style="margin:12px 0 0"><button class="btn ghost" type="button" id="reset">撤回我的連署</button></p>':'';
+    out.innerHTML='<div class="card">'+head+'<ul>'+lis+'</ul><div class="save">−'+fmt(saved,0)+' <small style="font:400 13px var(--sans);color:var(--ink-3)">kg CO₂e／年</small></div><p style="margin:6px 0 0;font-size:13px;color:var(--ink-3)">從 '+fmt(before.carbon,0)+' 降到 '+fmt(a.carbon,0)+'，每穿一次 '+fmt(a.per,2)+' kg。</p>'+foot+'</div>';
+    var rb=$('#reset'); if(rb) rb.addEventListener('click',function(){signed=null;save(null);nm.disabled=false;sub.disabled=false;pf.reset();renderPledge()});
+  }
+  pf.addEventListener('change',function(){if(!signed)renderPledge()});
+  nm.addEventListener('input',function(){err.textContent=''});
+  pf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var list=picked(), name=nm.value.trim();
+    if(!list.length){err.textContent='請至少勾選一項你願意做到的事。';return}
+    if(!name){err.textContent='請填寫名字或暱稱。';nm.focus();return}
+    sub.disabled=true; nm.disabled=true; sub.textContent='送出中…';
+    setTimeout(function(){
+      var d=new Date(), date=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+      signed={name:name,list:list,date:date};
+      var ok=save(signed);
+      sub.textContent='已簽署 ✓';
+      renderPledge();
+      if(!ok){var note=document.createElement('p');note.style.cssText='font-size:12.5px;color:var(--warn);margin-top:10px';note.textContent='這個瀏覽器無法保存資料，重新整理後連署會消失。';out.appendChild(note)}
+    },500);
+  });
+  if(signed){
+    signed.list.forEach(function(v){var i=$('input[name=pl][value='+v+']',pf);if(i)i.checked=true});
+    nm.value=signed.name; nm.disabled=true; sub.disabled=true; sub.textContent='已簽署 ✓';
+  }
+  var _r=$('#out'); _r.addEventListener('click',function(e){if(e.target.id==='reset'){sub.textContent='簽下我的承諾 →'}});
+  calc();
+})();
+</script>
+</body>
+</html>
